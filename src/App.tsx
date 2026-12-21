@@ -9,6 +9,7 @@ import {
   type FrayTransitionHandle,
 } from './components/FrayTransitionCanvas';
 import { HeroSection } from './components/HeroSection';
+import { Marquee } from './components/Marquee';
 import { MobileMenu } from './components/MobileMenu';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -27,6 +28,8 @@ import {
   stepBowSpring,
 } from './utils/frayEffect';
 import {
+  ANIM_SPEED_SCALE,
+  computeInnerSectionScrollTarget,
   computeNextSectionIndex,
   easeInOutQuint,
   findClosestSectionIndex,
@@ -175,6 +178,7 @@ export default function App() {
         toSection?: HTMLElement | null;
         duration?: number;
         cooldown?: number;
+        skipFray?: boolean;
       }
     ) => {
       const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -193,8 +197,9 @@ export default function App() {
       clearFlipState();
       isFlippingRef.current = true;
 
-      const duration = opts?.duration ?? 1280;
-      const cooldown = opts?.cooldown ?? 150;
+      const duration = opts?.duration ?? Math.round(1280 * ANIM_SPEED_SCALE);
+      const cooldown = opts?.cooldown ?? Math.round(150 * ANIM_SPEED_SCALE);
+      const skipFray = Boolean(opts?.skipFray);
       const dir: 1 | -1 = distance >= 0 ? 1 : -1;
       const fromEl = opts?.fromSection ?? null;
       const toEl = opts?.toSection ?? null;
@@ -230,25 +235,27 @@ export default function App() {
 
         window.scrollTo(0, startY + distance * eased);
 
-        // Compute damped spring bow matching wellcoded.eu's curved horizon wave
-        const targetBow = Math.max(
-          -vh * 0.14,
-          Math.min(vh * 0.16, dir * easedVel * vh * 0.05)
-        );
-        const spring = stepBowSpring(bow, bowVel, targetBow, dtSec, easedVel / 1.5);
-        bow = spring.value;
-        bowVel = spring.velocity;
+        if (!skipFray) {
+          // Compute damped spring bow matching the curved horizon wave
+          const targetBow = Math.max(
+            -vh * 0.14,
+            Math.min(vh * 0.16, dir * easedVel * vh * 0.05)
+          );
+          const spring = stepBowSpring(bow, bowVel, targetBow, dtSec, easedVel / 1.5);
+          bow = spring.value;
+          bowVel = spring.velocity;
 
-        const edgeY = dir === 1 ? vh * (1 - eased) : vh * eased;
-        const envelope = computeFrayEnvelope(progress);
+          const edgeY = dir === 1 ? vh * (1 - eased) : vh * eased;
+          const envelope = computeFrayEnvelope(progress);
 
-        frayRef.current?.render({
-          edgeY,
-          dir,
-          intensity: envelope,
-          bow,
-          cornerRadius: 20,
-        });
+          frayRef.current?.render({
+            edgeY,
+            dir,
+            intensity: envelope,
+            bow,
+            cornerRadius: 20,
+          });
+        }
 
         if (!revealedTarget && progress >= 0.36 && toEl) {
           revealedTarget = true;
@@ -283,7 +290,7 @@ export default function App() {
   );
 
   const flipToElement = useCallback(
-    (targetEl: HTMLElement, duration = 1280) => {
+    (targetEl: HTMLElement, duration = Math.round(1280 * ANIM_SPEED_SCALE)) => {
       const sections = Array.from(document.querySelectorAll<HTMLElement>('section'));
       const rects = sections.map((s) => s.getBoundingClientRect());
       const currentIdx = findClosestSectionIndex(rects, window.innerHeight);
@@ -299,7 +306,7 @@ export default function App() {
     (id: string) => {
       const el = document.getElementById(id);
       if (!el) return;
-      flipToElement(el, 1300);
+      flipToElement(el, Math.round(1300 * ANIM_SPEED_SCALE));
     },
     [flipToElement]
   );
@@ -309,7 +316,11 @@ export default function App() {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('section'));
     const rects = sections.map((s) => s.getBoundingClientRect());
     const fromSection = sections[findClosestSectionIndex(rects, window.innerHeight)] ?? null;
-    animateScrollToY(0, { fromSection, toSection: hero, duration: 1380 });
+    animateScrollToY(0, {
+      fromSection,
+      toSection: hero,
+      duration: Math.round(1380 * ANIM_SPEED_SCALE),
+    });
   }, [animateScrollToY]);
 
   useEffect(() => {
@@ -346,26 +357,62 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  /* Slow, smooth section-by-section page flipping (wheel & vertical keys) */
+  /* Slow, smooth section-by-section page flipping (wheel, vertical keys, & mobile touch) */
   useEffect(() => {
+    const root = document.documentElement;
+    const prefersReducedMotion = () =>
+      Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+
+    const syncFlipScrollClass = () => {
+      const active = !cmdkOpen && !menuOpen && !prefersReducedMotion();
+      root.classList.toggle('flip-scroll-active', active);
+    };
+    syncFlipScrollClass();
+
     const isScrollableOverlay = (target: EventTarget | null) => {
       if (!(target instanceof Element)) return false;
       return Boolean(
-        target.closest('.cmdk-list, .mobile-menu, input, textarea, select, [contenteditable="true"]')
+        target.closest(
+          '.cmdk-list, .mobile-menu, .lang-menu, .gh-menu, .theme-menu, input, textarea, select, [contenteditable="true"]'
+        )
       );
     };
 
-    const stepDirection = (dir: -1 | 1) => {
+    const stepDirection = (dir: -1 | 1, allowInnerStep = false) => {
       const sections = Array.from(document.querySelectorAll<HTMLElement>('section'));
       if (!sections.length) return false;
+      const vh = window.innerHeight;
       const rects = sections.map((s) => s.getBoundingClientRect());
-      const currentIdx = findClosestSectionIndex(rects, window.innerHeight);
+      const currentIdx = findClosestSectionIndex(rects, vh);
+      const currentRect = rects[currentIdx];
       const lastSection = sections[sections.length - 1];
-      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const maxY = Math.max(0, document.documentElement.scrollHeight - vh);
+
+      if (allowInnerStep && currentRect) {
+        const innerTarget = computeInnerSectionScrollTarget(
+          currentRect,
+          window.scrollY,
+          vh,
+          dir
+        );
+        if (innerTarget !== null) {
+          animateScrollToY(innerTarget, {
+            fromSection: null,
+            toSection: null,
+            duration: Math.round(820 * ANIM_SPEED_SCALE),
+            skipFray: true,
+          });
+          return true;
+        }
+      }
 
       if (dir === 1 && currentIdx === sections.length - 1) {
         if (window.scrollY < maxY - 24) {
-          animateScrollToY(maxY, { fromSection: lastSection, toSection: null, duration: 920 });
+          animateScrollToY(maxY, {
+            fromSection: lastSection,
+            toSection: null,
+            duration: Math.round(920 * ANIM_SPEED_SCALE),
+          });
           return true;
         }
         return false;
@@ -375,7 +422,7 @@ export default function App() {
         animateScrollToY(lastSection.offsetTop, {
           fromSection: null,
           toSection: lastSection,
-          duration: 920,
+          duration: Math.round(920 * ANIM_SPEED_SCALE),
         });
         return true;
       }
@@ -388,14 +435,14 @@ export default function App() {
       animateScrollToY(targetY, {
         fromSection: sections[currentIdx],
         toSection: targetSection,
-        duration: 1280,
+        duration: Math.round(1280 * ANIM_SPEED_SCALE),
       });
       return true;
     };
 
     const onWheel = (e: WheelEvent) => {
       if (cmdkOpen || menuOpen || e.ctrlKey || e.metaKey) return;
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      if (prefersReducedMotion()) return;
       if (isScrollableOverlay(e.target)) return;
       if (Math.abs(e.deltaY) < 12) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2) return;
@@ -406,14 +453,14 @@ export default function App() {
       }
 
       const dir: -1 | 1 = e.deltaY > 0 ? 1 : -1;
-      if (stepDirection(dir)) {
+      if (stepDirection(dir, false)) {
         e.preventDefault();
       }
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (cmdkOpen || menuOpen || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+      if (prefersReducedMotion()) return;
       if (isScrollableOverlay(e.target)) return;
 
       let dir: -1 | 1 | null = null;
@@ -425,16 +472,119 @@ export default function App() {
         e.preventDefault();
         return;
       }
-      if (stepDirection(dir)) {
+      if (stepDirection(dir, false)) {
         e.preventDefault();
       }
     };
 
+    // Mobile / touch gesture flipping matching desktop wheel choreography
+    let touchActive = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    let touchLastDy = 0;
+    let touchAxis: 'none' | 'vertical' | 'horizontal' = 'none';
+    let touchHandled = false;
+
+    const resetTouch = () => {
+      touchActive = false;
+      touchAxis = 'none';
+      touchHandled = false;
+      touchLastDy = 0;
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (cmdkOpen || menuOpen || prefersReducedMotion()) {
+        resetTouch();
+        return;
+      }
+      if (e.touches.length !== 1 || isScrollableOverlay(e.target)) {
+        resetTouch();
+        return;
+      }
+      const touch = e.touches[0];
+      touchActive = true;
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      touchStartTime = performance.now();
+      touchLastDy = 0;
+      touchAxis = 'none';
+      touchHandled = false;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!touchActive || e.touches.length !== 1) return;
+      if (cmdkOpen || menuOpen || prefersReducedMotion()) {
+        resetTouch();
+        return;
+      }
+      const touch = e.touches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touchStartY - touch.clientY; // positive dy = swipe up = scroll down
+      touchLastDy = dy;
+
+      if (isFlippingRef.current) {
+        if (Math.abs(dy) >= 6 || Math.abs(dx) >= 6) {
+          e.preventDefault();
+        }
+        return;
+      }
+
+      if (touchAxis === 'none') {
+        if (Math.hypot(dx, dy) < 8) return;
+        touchAxis = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'horizontal' : 'vertical';
+      }
+
+      if (touchAxis !== 'vertical') return;
+
+      // Suppress native bouncy/inertia scrolling so touch flips cleanly like desktop
+      e.preventDefault();
+
+      if (!touchHandled && Math.abs(dy) >= 28) {
+        const dir: -1 | 1 = dy > 0 ? 1 : -1;
+        if (stepDirection(dir, true)) {
+          touchHandled = true;
+        }
+      }
+    };
+
+    const onTouchEnd = () => {
+      if (
+        touchActive &&
+        !touchHandled &&
+        touchAxis === 'vertical' &&
+        !isFlippingRef.current &&
+        !cmdkOpen &&
+        !menuOpen &&
+        !prefersReducedMotion()
+      ) {
+        const elapsed = performance.now() - touchStartTime;
+        if (elapsed < 280 && Math.abs(touchLastDy) >= 18) {
+          const dir: -1 | 1 = touchLastDy > 0 ? 1 : -1;
+          stepDirection(dir, true);
+        }
+      }
+      resetTouch();
+    };
+
+    const motionMq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    motionMq?.addEventListener?.('change', syncFlipScrollClass);
+
     window.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', resetTouch, { passive: true });
     return () => {
+      root.classList.remove('flip-scroll-active');
+      motionMq?.removeEventListener?.('change', syncFlipScrollClass);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', resetTouch);
     };
   }, [cmdkOpen, menuOpen, animateScrollToY]);
 
@@ -508,7 +658,7 @@ export default function App() {
     ];
     const contactBtn = document.querySelector<HTMLElement>('[data-fly-contact]');
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const FLIGHT_MS = reduceMotion ? 1 : 700;
+    const FLIGHT_MS = reduceMotion ? 1 : Math.round(700 * ANIM_SPEED_SCALE);
     let flying = false;
     let flightTimer: number | null = null;
     const placeholders: HTMLDivElement[] = [];
@@ -595,7 +745,7 @@ export default function App() {
       });
 
       if (contactBtn) {
-        contactBtn.style.transition = 'opacity 0.45s, transform 0.45s';
+        contactBtn.style.transition = `opacity ${0.45 * ANIM_SPEED_SCALE}s, transform ${0.45 * ANIM_SPEED_SCALE}s`;
         contactBtn.style.opacity = '0';
         contactBtn.style.transform = 'scale(0.6) translateY(-16px)';
       }
@@ -747,7 +897,7 @@ export default function App() {
     const ratio = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
     const idx = Math.round(ratio * (sections.length - 1));
     const target = sections[idx];
-    if (target) flipToElement(target, 1180);
+    if (target) flipToElement(target, Math.round(1180 * ANIM_SPEED_SCALE));
   };
 
   return (
@@ -823,6 +973,7 @@ export default function App() {
           onThemeChange={handleThemeChange}
           onNavigate={scrollToId}
         />
+        <Marquee items={t.marquee} />
         <PromptSection t={t} lang={lang} />
         <ProjectsSection t={t} />
         <ScatteredSection t={t} />
