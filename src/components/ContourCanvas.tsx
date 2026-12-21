@@ -87,12 +87,10 @@ export const ContourCanvas: React.FC = () => {
       }
 
       ctx.clearRect(0, 0, viewW, viewH);
-      ctx.lineWidth = 0.85;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
       const light = root.dataset.theme === 'light';
-      ctx.lineWidth = light ? 1.05 : 0.85;
       const levelCount = 16;
       const minLevel = -1.24;
       const levelStep = 2.48 / (levelCount - 1);
@@ -100,10 +98,11 @@ export const ContourCanvas: React.FC = () => {
       for (let li = 0; li < levelCount; li++) {
         const level = minLevel + li * levelStep;
         const strongLine = li % 4 === 0;
+        ctx.lineWidth = light ? (strongLine ? 1.05 : 0.85) : strongLine ? 0.95 : 0.8;
         ctx.strokeStyle = light
           ? strongLine
-            ? 'rgba(62, 70, 86, 0.34)'
-            : 'rgba(82, 92, 110, 0.21)'
+            ? 'rgba(62, 70, 86, 0.30)'
+            : 'rgba(82, 92, 110, 0.19)'
           : strongLine
           ? 'rgba(79, 139, 169, 0.28)'
           : 'rgba(79, 139, 169, 0.17)';
@@ -221,17 +220,17 @@ export const ContourCanvas: React.FC = () => {
 
     function resizeCanvas() {
       if (!canvas || !ctx) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       viewW = Math.max(1, window.innerWidth);
       viewH = Math.max(1, window.innerHeight);
-      const cap = Math.min(1, 1000 / viewW, 680 / viewH);
-      const scale = Math.min(dpr, cap);
+      const maxDim = 3840;
+      const scale = Math.min(dpr, maxDim / viewW, maxDim / viewH);
       canvas.width = Math.max(1, Math.round(viewW * scale));
       canvas.height = Math.max(1, Math.round(viewH * scale));
       ctx.setTransform(canvas.width / viewW, 0, 0, canvas.height / viewH, 0, 0);
 
-      cols = Math.max(54, Math.min(124, Math.round(canvas.width / 8.1)));
-      rows = Math.max(34, Math.min(78, Math.round(canvas.height / 8.1)));
+      cols = Math.max(96, Math.min(180, Math.round(viewW / 9.5)));
+      rows = Math.max(60, Math.min(120, Math.round(viewH / 9.5)));
       stepX = viewW / cols;
       stepY = viewH / rows;
       gridW = cols + 1;
