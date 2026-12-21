@@ -1437,7 +1437,10 @@ html[data-theme="light"] .mm-lang-btn.active {
   border-radius: 2px;
   overflow: hidden;
   max-width: 320px;
+  opacity: 0;
+  transition: opacity 0.45s;
 }
+.prompt-progress.visible { opacity: 1; }
 .prompt-progress-fill {
   height: 100%;
   width: 0%;

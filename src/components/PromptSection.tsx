@@ -135,7 +135,7 @@ export const PromptSection: React.FC<PromptSectionProps> = ({ t, lang }) => {
         ))}
       </div>
 
-      <div className="prompt-progress">
+      <div className={`prompt-progress${showArrow ? ' visible' : ''}`}>
         <div className="prompt-progress-fill" style={{ width: `${progressPct}%` }} />
       </div>
     </section>
