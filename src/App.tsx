@@ -88,7 +88,10 @@ export default function App() {
     root.dataset.theme = dark ? 'dark' : 'light';
     root.dataset.themePref = pref;
     const meta = document.querySelector('meta[name="theme-color"]');
-    meta?.setAttribute('content', dark ? '#07080B' : '#F4F6FA');
+    meta?.setAttribute('content', dark ? '#07080B' : '#F7F9F6');
+    const iconHref = dark ? './favicon.svg' : './favicon-light.svg';
+    document.getElementById('favicon-icon')?.setAttribute('href', iconHref);
+    document.getElementById('favicon-shortcut')?.setAttribute('href', iconHref);
   }, []);
 
   const handleThemeChange = useCallback(

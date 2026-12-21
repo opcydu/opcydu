@@ -103,8 +103,8 @@ export const CustomCursor: React.FC = () => {
         <svg viewBox="0 0 22 24" width="18" height="20">
           <defs>
             <linearGradient id="cursorAccentGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#6D9BFF" />
-              <stop offset="100%" stopColor="#B69BFF" />
+              <stop offset="0%" style={{ stopColor: 'var(--accent-o)' }} />
+              <stop offset="100%" style={{ stopColor: 'var(--accent-c)' }} />
             </linearGradient>
           </defs>
           <path

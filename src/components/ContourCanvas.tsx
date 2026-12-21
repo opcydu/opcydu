@@ -92,6 +92,7 @@ export const ContourCanvas: React.FC = () => {
       ctx.lineJoin = 'round';
 
       const light = root.dataset.theme === 'light';
+      ctx.lineWidth = light ? 1.05 : 0.85;
       const levelCount = 16;
       const minLevel = -1.24;
       const levelStep = 2.48 / (levelCount - 1);
@@ -101,8 +102,8 @@ export const ContourCanvas: React.FC = () => {
         const strongLine = li % 4 === 0;
         ctx.strokeStyle = light
           ? strongLine
-            ? 'rgba(42, 96, 123, 0.22)'
-            : 'rgba(42, 96, 123, 0.14)'
+            ? 'rgba(62, 70, 86, 0.34)'
+            : 'rgba(82, 92, 110, 0.21)'
           : strongLine
           ? 'rgba(79, 139, 169, 0.28)'
           : 'rgba(79, 139, 169, 0.17)';

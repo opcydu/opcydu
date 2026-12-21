@@ -103,9 +103,9 @@ export const FrayTransitionCanvas = forwardRef<FrayTransitionHandle>(
 
         const washGrad = ctx.createLinearGradient(0, edgeY, 0, edgeY + trailDir * wakeDepth);
         if (isLight) {
-          washGrad.addColorStop(0, `rgba(91, 140, 255, ${(0.16 * intensity).toFixed(3)})`);
-          washGrad.addColorStop(0.45, `rgba(167, 139, 250, ${(0.09 * intensity).toFixed(3)})`);
-          washGrad.addColorStop(1, 'rgba(167, 139, 250, 0)');
+          washGrad.addColorStop(0, `rgba(5, 150, 105, ${(0.14 * intensity).toFixed(3)})`);
+          washGrad.addColorStop(0.45, `rgba(234, 179, 8, ${(0.10 * intensity).toFixed(3)})`);
+          washGrad.addColorStop(1, 'rgba(234, 179, 8, 0)');
         } else {
           washGrad.addColorStop(0, `rgba(91, 140, 255, ${(0.19 * intensity).toFixed(3)})`);
           washGrad.addColorStop(0.4, `rgba(167, 139, 250, ${(0.1 * intensity).toFixed(3)})`);
@@ -125,16 +125,23 @@ export const FrayTransitionCanvas = forwardRef<FrayTransitionHandle>(
           else ctx.lineTo(cx, ey);
         }
         const echoGrad = ctx.createLinearGradient(0, edgeY, w, edgeY);
-        echoGrad.addColorStop(0, 'rgba(91, 140, 255, 0)');
-        echoGrad.addColorStop(0.25, `rgba(167, 139, 250, ${(0.24 * intensity).toFixed(3)})`);
-        echoGrad.addColorStop(0.75, `rgba(91, 140, 255, ${(0.22 * intensity).toFixed(3)})`);
-        echoGrad.addColorStop(1, 'rgba(91, 140, 255, 0)');
+        if (isLight) {
+          echoGrad.addColorStop(0, 'rgba(5, 150, 105, 0)');
+          echoGrad.addColorStop(0.25, `rgba(234, 179, 8, ${(0.30 * intensity).toFixed(3)})`);
+          echoGrad.addColorStop(0.75, `rgba(5, 150, 105, ${(0.24 * intensity).toFixed(3)})`);
+          echoGrad.addColorStop(1, 'rgba(5, 150, 105, 0)');
+        } else {
+          echoGrad.addColorStop(0, 'rgba(91, 140, 255, 0)');
+          echoGrad.addColorStop(0.25, `rgba(167, 139, 250, ${(0.24 * intensity).toFixed(3)})`);
+          echoGrad.addColorStop(0.75, `rgba(91, 140, 255, ${(0.22 * intensity).toFixed(3)})`);
+          echoGrad.addColorStop(1, 'rgba(91, 140, 255, 0)');
+        }
         ctx.strokeStyle = echoGrad;
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.restore();
 
-        // 3) Luminous primary topographic silk wave line matching O (#5B8CFF) → C (#A78BFA)
+        // 3) Luminous primary topographic silk wave line matching O → C palette
         ctx.save();
         ctx.beginPath();
         ctx.moveTo(crestPts[0].x, crestPts[0].y);
@@ -142,13 +149,21 @@ export const FrayTransitionCanvas = forwardRef<FrayTransitionHandle>(
           ctx.lineTo(crestPts[i].x, crestPts[i].y);
         }
         const lineGrad = ctx.createLinearGradient(0, edgeY, w, edgeY);
-        lineGrad.addColorStop(0, 'rgba(91, 140, 255, 0)');
-        lineGrad.addColorStop(0.18, `rgba(91, 140, 255, ${(0.64 * intensity).toFixed(3)})`);
-        lineGrad.addColorStop(0.5, `rgba(139, 138, 252, ${(0.82 * intensity).toFixed(3)})`);
-        lineGrad.addColorStop(0.82, `rgba(167, 139, 250, ${(0.62 * intensity).toFixed(3)})`);
-        lineGrad.addColorStop(1, 'rgba(167, 139, 250, 0)');
+        if (isLight) {
+          lineGrad.addColorStop(0, 'rgba(5, 150, 105, 0)');
+          lineGrad.addColorStop(0.18, `rgba(5, 150, 105, ${(0.64 * intensity).toFixed(3)})`);
+          lineGrad.addColorStop(0.5, `rgba(132, 204, 22, ${(0.76 * intensity).toFixed(3)})`);
+          lineGrad.addColorStop(0.82, `rgba(234, 179, 8, ${(0.68 * intensity).toFixed(3)})`);
+          lineGrad.addColorStop(1, 'rgba(234, 179, 8, 0)');
+        } else {
+          lineGrad.addColorStop(0, 'rgba(91, 140, 255, 0)');
+          lineGrad.addColorStop(0.18, `rgba(91, 140, 255, ${(0.64 * intensity).toFixed(3)})`);
+          lineGrad.addColorStop(0.5, `rgba(139, 138, 252, ${(0.82 * intensity).toFixed(3)})`);
+          lineGrad.addColorStop(0.82, `rgba(167, 139, 250, ${(0.62 * intensity).toFixed(3)})`);
+          lineGrad.addColorStop(1, 'rgba(167, 139, 250, 0)');
+        }
         ctx.strokeStyle = lineGrad;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = isLight ? 1.8 : 1.6;
         ctx.stroke();
         ctx.restore();
 
@@ -177,16 +192,22 @@ export const FrayTransitionCanvas = forwardRef<FrayTransitionHandle>(
             const strength = computeWakeDotStrength(signedTrailDist, wakeDepth, col, row, now);
             if (strength <= 0.04) continue;
 
-            const alpha = strength * intensity * (isLight ? 0.56 : 0.72);
+            const alpha = strength * intensity * (isLight ? 0.54 : 0.72);
             if (alpha <= 0.02) continue;
 
-            // Blend seamlessly between #5B8CFF (O) on left/base and #A78BFA (C) on right/tail
+            // Blend seamlessly across palette tokens
             const u = x / Math.max(w, 1);
             const tailT = Math.min(1, Math.max(0, signedTrailDist / wakeDepth));
             const mix = Math.min(1, u * 0.55 + tailT * 0.55);
-            const rr = Math.round(91 + (167 - 91) * mix);
-            const gg = Math.round(140 + (139 - 140) * mix);
-            const bb = Math.round(255 + (250 - 255) * mix);
+            const rr = isLight
+              ? Math.round(5 + (234 - 5) * mix)
+              : Math.round(91 + (167 - 91) * mix);
+            const gg = isLight
+              ? Math.round(150 + (179 - 150) * mix)
+              : Math.round(140 + (139 - 140) * mix);
+            const bb = isLight
+              ? Math.round(105 + (8 - 105) * mix)
+              : Math.round(255 + (250 - 255) * mix);
 
             const radius = 1.4 + strength * 2.5;
             ctx.fillStyle = `rgba(${rr}, ${gg}, ${bb}, ${alpha.toFixed(3)})`;
