@@ -61,7 +61,16 @@ export const AliasesSection: React.FC<AliasesSectionProps> = ({ t, onPendingClic
           className="social-btn"
         >
           <span className="dot" />
-          GitHub
+          GitHub (opcydu)
+        </a>
+        <a
+          href="https://github.com/vl4dlm4o"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="social-btn"
+        >
+          <span className="dot" />
+          GitHub (vl4dlm4o)
         </a>
         <a
           href="https://t.me/opcydu"
