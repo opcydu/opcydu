@@ -31,12 +31,21 @@ export const ContourCanvas: React.FC = () => {
     const maxFrameGap = 1000 / 24;
     let gridW = 0;
     let gridH = 0;
+    let mobilePhase = 0;
+    let lastAmbientTime = 0;
+    let ambientActive = false;
+    const mobileMq = window.matchMedia?.('(hover: none) and (pointer: coarse)');
+    const reduceMq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 
-    function baseValue(nx: number, ny: number): number {
+    function shouldAnimateAmbient(): boolean {
+      return Boolean(mobileMq?.matches) && !reduceMq?.matches && !document.hidden;
+    }
+
+    function baseValue(nx: number, ny: number, phase = 0): number {
       const x = nx * 6.0;
       const y = ny * 3.35;
-      const u = x + 0.19 * Math.sin(y * 2.8) + 0.07 * Math.sin(y * 7.1 + x * 1.8);
-      const v = y + 0.17 * Math.sin(x * 2.1) + 0.06 * Math.cos(x * 6.1 - y * 1.7);
+      const u = x + 0.19 * Math.sin(y * 2.8 + phase) + 0.07 * Math.sin(y * 7.1 + x * 1.8 - phase * 0.6);
+      const v = y + 0.17 * Math.sin(x * 2.1 - phase * 0.8) + 0.06 * Math.cos(x * 6.1 - y * 1.7 + phase * 0.5);
       return (
         0.7 * Math.sin(u * 2.15 + 0.66 * Math.sin(v * 1.55)) +
         0.57 * Math.cos(v * 2.75 - 0.43 * Math.sin(u * 1.75)) +
@@ -45,26 +54,28 @@ export const ContourCanvas: React.FC = () => {
       );
     }
 
-    function buildField() {
-      baseField = new Float32Array((cols + 1) * (rows + 1));
-      field = new Float32Array(baseField.length);
+    function buildField(phase = 0) {
+      if (!baseField || baseField.length !== (cols + 1) * (rows + 1)) {
+        baseField = new Float32Array((cols + 1) * (rows + 1));
+        field = new Float32Array(baseField.length);
+      }
       for (let y = 0; y <= rows; y++) {
         const ny = y / rows;
         for (let x = 0; x <= cols; x++) {
-          baseField[y * (cols + 1) + x] = baseValue(x / cols, ny);
+          baseField[y * (cols + 1) + x] = baseValue(x / cols, ny, phase);
         }
       }
-      field.set(baseField);
+      field!.set(baseField);
     }
 
     function drawContours() {
       if (!baseField || !field || !ctx) return;
       const active = currentStrength > 0.005;
       if (active) {
-        const radius = 245;
+        const radius = ambientActive ? Math.max(viewW, viewH) * 0.42 : 245;
         const radius2 = radius * radius;
-        const rippleScale = 0.34 * currentStrength;
-        const centerScale = 0.22 * currentStrength;
+        const rippleScale = (ambientActive ? 0.3 : 0.34) * currentStrength;
+        const centerScale = (ambientActive ? 0.18 : 0.22) * currentStrength;
         for (let gy = 0; gy < gridH; gy++) {
           const py = gy * stepY - currentY;
           for (let gx = 0; gx < gridW; gx++) {
@@ -76,8 +87,8 @@ export const ContourCanvas: React.FC = () => {
               continue;
             }
             const dist = Math.sqrt(d2);
-            const envelope = Math.exp(-dist / 185);
-            const rings = Math.sin(dist * 0.047) * envelope;
+            const envelope = Math.exp(-dist / (ambientActive ? 210 : 185));
+            const rings = Math.sin(dist * 0.047 - (ambientActive ? mobilePhase * 1.4 : 0)) * envelope;
             const centralLift = Math.exp(-d2 / (2 * 92 * 92));
             field[index] = baseField[index] + rings * rippleScale + centralLift * centerScale;
           }
@@ -87,10 +98,12 @@ export const ContourCanvas: React.FC = () => {
       }
 
       ctx.clearRect(0, 0, viewW, viewH);
+      ctx.lineWidth = 0.85;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
       const light = root.dataset.theme === 'light';
+      ctx.lineWidth = light ? 1.05 : 0.85;
       const levelCount = 16;
       const minLevel = -1.24;
       const levelStep = 2.48 / (levelCount - 1);
@@ -98,11 +111,10 @@ export const ContourCanvas: React.FC = () => {
       for (let li = 0; li < levelCount; li++) {
         const level = minLevel + li * levelStep;
         const strongLine = li % 4 === 0;
-        ctx.lineWidth = light ? (strongLine ? 1.05 : 0.85) : strongLine ? 0.95 : 0.8;
         ctx.strokeStyle = light
           ? strongLine
-            ? 'rgba(62, 70, 86, 0.30)'
-            : 'rgba(82, 92, 110, 0.19)'
+            ? 'rgba(62, 70, 86, 0.34)'
+            : 'rgba(82, 92, 110, 0.21)'
           : strongLine
           ? 'rgba(79, 139, 169, 0.28)'
           : 'rgba(79, 139, 169, 0.17)';
@@ -220,17 +232,17 @@ export const ContourCanvas: React.FC = () => {
 
     function resizeCanvas() {
       if (!canvas || !ctx) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1);
       viewW = Math.max(1, window.innerWidth);
       viewH = Math.max(1, window.innerHeight);
-      const maxDim = 3840;
-      const scale = Math.min(dpr, maxDim / viewW, maxDim / viewH);
+      const cap = Math.min(1, 1000 / viewW, 680 / viewH);
+      const scale = Math.min(dpr, cap);
       canvas.width = Math.max(1, Math.round(viewW * scale));
       canvas.height = Math.max(1, Math.round(viewH * scale));
       ctx.setTransform(canvas.width / viewW, 0, 0, canvas.height / viewH, 0, 0);
 
-      cols = Math.max(96, Math.min(180, Math.round(viewW / 9.5)));
-      rows = Math.max(60, Math.min(120, Math.round(viewH / 9.5)));
+      cols = Math.max(54, Math.min(124, Math.round(canvas.width / 8.1)));
+      rows = Math.max(34, Math.min(78, Math.round(canvas.height / 8.1)));
       stepX = viewW / cols;
       stepY = viewH / rows;
       gridW = cols + 1;
@@ -240,22 +252,37 @@ export const ContourCanvas: React.FC = () => {
       targetY = Math.min(targetY || viewH * 0.5, viewH);
       currentX = targetX;
       currentY = targetY;
-      buildField();
+      buildField(ambientActive ? mobilePhase : 0);
       drawContours();
     }
 
     function animate(now: number) {
       raf = 0;
-      if (now - lastDraw < maxFrameGap) {
+      const frameGap = ambientActive ? 1000 / 20 : maxFrameGap;
+      if (now - lastDraw < frameGap) {
         raf = requestAnimationFrame(animate);
         return;
       }
       lastDraw = now;
-      currentX += (targetX - currentX) * 0.24;
-      currentY += (targetY - currentY) * 0.24;
-      currentStrength += (targetStrength - currentStrength) * 0.2;
+
+      if (ambientActive) {
+        const dt = lastAmbientTime ? Math.min((now - lastAmbientTime) / 1000, 0.1) : 0.05;
+        lastAmbientTime = now;
+        // Slow, hypnotic autonomous contour drift strictly on mobile
+        mobilePhase += dt * 0.36;
+        targetX = viewW * (0.5 + 0.34 * Math.sin(mobilePhase * 0.85));
+        targetY = viewH * (0.5 + 0.28 * Math.sin(mobilePhase * 1.32 + 0.8));
+        targetStrength = 0.72 + 0.22 * Math.sin(mobilePhase * 1.05);
+        buildField(mobilePhase);
+      }
+
+      currentX += (targetX - currentX) * 0.16;
+      currentY += (targetY - currentY) * 0.16;
+      currentStrength += (targetStrength - currentStrength) * 0.133;
       drawContours();
+
       const moving =
+        ambientActive ||
         Math.abs(targetX - currentX) > 0.65 ||
         Math.abs(targetY - currentY) > 0.65 ||
         Math.abs(targetStrength - currentStrength) > 0.012;
@@ -266,19 +293,34 @@ export const ContourCanvas: React.FC = () => {
       if (!raf) raf = requestAnimationFrame(animate);
     }
 
+    function syncAmbientMode() {
+      const next = shouldAnimateAmbient();
+      if (next === ambientActive) return;
+      ambientActive = next;
+      lastAmbientTime = 0;
+      if (ambientActive) {
+        requestDraw();
+      } else {
+        targetStrength = 0;
+        buildField(0);
+        requestDraw();
+      }
+    }
+
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'touch' || ambientActive) return;
       targetX = e.clientX;
       targetY = e.clientY;
       targetStrength = 1;
       requestDraw();
     };
     const onPointerLeave = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'touch' || ambientActive) return;
       targetStrength = 0;
       requestDraw();
     };
     const onBlur = () => {
+      if (ambientActive) return;
       targetStrength = 0;
       requestDraw();
     };
@@ -287,6 +329,7 @@ export const ContourCanvas: React.FC = () => {
       resizeRaf = requestAnimationFrame(() => {
         resizeRaf = 0;
         resizeCanvas();
+        syncAmbientMode();
       });
     };
 
@@ -294,6 +337,9 @@ export const ContourCanvas: React.FC = () => {
     document.addEventListener('pointerleave', onPointerLeave, { passive: true });
     window.addEventListener('blur', onBlur);
     window.addEventListener('resize', onResize, { passive: true });
+    document.addEventListener('visibilitychange', syncAmbientMode);
+    mobileMq?.addEventListener?.('change', syncAmbientMode);
+    reduceMq?.addEventListener?.('change', syncAmbientMode);
 
     let spotRaf = 0;
     let spotX = -9999;
@@ -316,6 +362,7 @@ export const ContourCanvas: React.FC = () => {
     document.addEventListener('mouseleave', onMouseLeaveSpot);
 
     resizeCanvas();
+    syncAmbientMode();
 
     const themeObserver =
       typeof MutationObserver !== 'undefined'
@@ -331,6 +378,9 @@ export const ContourCanvas: React.FC = () => {
       document.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', syncAmbientMode);
+      mobileMq?.removeEventListener?.('change', syncAmbientMode);
+      reduceMq?.removeEventListener?.('change', syncAmbientMode);
       document.removeEventListener('mousemove', onMouseSpot);
       document.removeEventListener('mouseleave', onMouseLeaveSpot);
       themeObserver?.disconnect();
