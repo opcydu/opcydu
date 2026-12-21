@@ -27,7 +27,7 @@ const ProjectArtwork: React.FC<{
             <stop offset="100%" style={{ stopColor: 'var(--accent-o)' }} />
           </linearGradient>
         </defs>
-        <rect width="400" height="240" fill={`url(#${bgId})`} />
+        <rect className="artwork-bg-rect" width="400" height="240" fill={`url(#${bgId})`} />
         <g fill="none" stroke={`url(#${ringId})`} opacity="0.62">
           <ellipse cx="200" cy="120" rx="170" ry="96" strokeWidth="1.2" strokeDasharray="6 8" />
           <ellipse cx="200" cy="120" rx="138" ry="76" strokeWidth="1.4" />
@@ -78,7 +78,7 @@ const ProjectArtwork: React.FC<{
             />
           </pattern>
         </defs>
-        <rect width="400" height="240" fill={`url(#${bgId})`} />
+        <rect className="artwork-bg-rect" width="400" height="240" fill={`url(#${bgId})`} />
         <rect width="400" height="240" fill={`url(#${gridId})`} />
         <g style={{ stroke: 'var(--accent-o)' }} fill="none" strokeWidth="1.4" opacity="0.78">
           <rect x="46" y="42" width="128" height="84" rx="8" strokeDasharray="5 5" />
@@ -106,7 +106,7 @@ const ProjectArtwork: React.FC<{
 
   return (
     <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="240" fill="#0C0F14" />
+      <rect className="artwork-bg-rect" width="400" height="240" fill="#0C0F14" />
       <g className="other-rot">
         <rect x="24" y="24" width="70" height="70" style={{ fill: 'var(--accent-o)' }} />
         <rect x="104" y="24" width="70" height="70" style={{ fill: 'var(--accent-c)' }} />
@@ -140,6 +140,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ t }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLAnchorElement>(null);
   const timerRef = useRef<number | null>(null);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const n = projects.length;
   const prevIdx = (currentIdx - 1 + n) % n;
@@ -155,7 +156,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ t }) => {
       requestAnimationFrame(() => {
         setPhase('idle');
       });
-    }, 180);
+    }, 270);
   };
 
   useEffect(() => {
@@ -210,6 +211,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ t }) => {
     stageRef.current.style.setProperty('--ry', '0deg');
   };
 
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length !== 1) return;
+    swipeStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = swipeStartRef.current;
+    swipeStartRef.current = null;
+    if (!start || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      handleStep(dx < 0 ? 1 : -1);
+    }
+  };
+
   const activeProject = projects[displayIdx];
   const prevProject = projects[prevIdx];
   const nextProject = projects[nextIdx];
@@ -226,7 +243,32 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ t }) => {
       <div className="projects-title" data-reveal>
         // {t.projects.sectionLabel}
       </div>
-      <div className="projects-grid">
+      <div
+        className="projects-grid"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <button
+          className="projects-mobile-arrow projects-mobile-arrow--prev"
+          type="button"
+          aria-label={t.projects.prevAria}
+          onClick={() => handleStep(-1)}
+        >
+          <svg
+            viewBox="0 0 28 54"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M22 4L6 27L22 50"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
         <button
           className="project-card project-side"
           type="button"
@@ -312,6 +354,27 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ t }) => {
               <ArrowRightIcon />
             </div>
           </div>
+        </button>
+
+        <button
+          className="projects-mobile-arrow projects-mobile-arrow--next"
+          type="button"
+          aria-label={t.projects.nextAria}
+          onClick={() => handleStep(1)}
+        >
+          <svg
+            viewBox="0 0 28 54"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 4L22 27L6 50"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
       </div>
     </section>
