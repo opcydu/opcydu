@@ -10,7 +10,21 @@ export const ScatteredSection: React.FC<ScatteredSectionProps> = ({ t }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const [faqPinned, setFaqPinned] = useState(false);
+  const [faqHovered, setFaqHovered] = useState(false);
+  const [faqDismissed, setFaqDismissed] = useState(false);
   const [revealed, setRevealed] = useState(false);
+
+  const faqOpen = faqPinned || (faqHovered && !faqDismissed);
+
+  const toggleFaq = () => {
+    if (faqOpen) {
+      setFaqPinned(false);
+      setFaqDismissed(true);
+    } else {
+      setFaqPinned(true);
+      setFaqDismissed(false);
+    }
+  };
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -56,6 +70,10 @@ export const ScatteredSection: React.FC<ScatteredSectionProps> = ({ t }) => {
       raf = requestAnimationFrame(() => {
         items.forEach((item) => {
           if (!item.classList.contains('visible')) return;
+          if (item.classList.contains('sc-9') && (item.classList.contains('is-open') || item.matches(':hover, :focus-visible'))) {
+            item.style.transform = '';
+            return;
+          }
           const depth = parseFloat(item.getAttribute('data-depth') || '0.4');
           const rot = item.getAttribute('data-rot') || '0deg';
           const tx = -px * depth * 14;
@@ -307,28 +325,47 @@ export const ScatteredSection: React.FC<ScatteredSectionProps> = ({ t }) => {
           {t.facts.f8}
         </div>
 
-        <button
-          className={`scatter-item sc-9${vis}${faqPinned ? ' is-open' : ''}`}
-          type="button"
-          aria-expanded={faqPinned}
+        <div
+          className={`scatter-item sc-9${vis}${faqOpen ? ' is-open' : ''}`}
+          role="button"
+          tabIndex={0}
+          aria-expanded={faqOpen}
           aria-controls="sc9-answer"
           data-depth="0.22"
           data-rot="1.5deg"
-          onClick={() => setFaqPinned((prev) => !prev)}
+          onPointerEnter={(e) => {
+            if (e.pointerType !== 'touch') {
+              setFaqHovered(true);
+              setFaqDismissed(false);
+            }
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType !== 'touch') {
+              setFaqHovered(false);
+              setFaqDismissed(false);
+            }
+          }}
+          onClick={toggleFaq}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleFaq();
+            }
+          }}
         >
-          <span className="sc-9-head">
+          <div className="sc-9-head">
             <span className="sc-9-q">{t.facts.f9Question}</span>
             <span className="sc-9-hint">
-              {faqPinned ? t.facts.f9HintOpen : t.facts.f9HintClosed}
+              {faqOpen ? t.facts.f9HintOpen : t.facts.f9HintClosed}
             </span>
             <ChevronDownIcon className="sc-9-chevron" />
-          </span>
-          <span className="sc-9-drawer" id="sc9-answer">
-            <span className="sc-9-drawer-inner">
-              <span className="sc-9-a">{t.facts.f9Answer}</span>
-            </span>
-          </span>
-        </button>
+          </div>
+          <div className="sc-9-drawer" id="sc9-answer" aria-hidden={!faqOpen}>
+            <div className="sc-9-drawer-inner">
+              <div className="sc-9-a">{t.facts.f9Answer}</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
