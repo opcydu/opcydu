@@ -73,7 +73,7 @@ export const CustomCursor: React.FC = () => {
       pulse.style.left = `${e.clientX}px`;
       pulse.style.top = `${e.clientY}px`;
       rippleHost.appendChild(pulse);
-      window.setTimeout(() => pulse.remove(), 580);
+      window.setTimeout(() => pulse.remove(), 870);
     };
 
     const onPointerUp = () => pointer.classList.remove('is-pressed');

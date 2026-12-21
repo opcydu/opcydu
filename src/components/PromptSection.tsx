@@ -71,13 +71,13 @@ export const PromptSection: React.FC<PromptSectionProps> = ({ t, lang }) => {
           responses.forEach((_, idx) => {
             const lineTimer = window.setTimeout(() => {
               setVisibleLines(idx + 1);
-            }, idx * 240);
+            }, idx * 360);
             timeouts.push(lineTimer);
           });
-        }, 280);
+        }, 420);
         timeouts.push(arrowTimer);
       }
-    }, 44);
+    }, 66);
 
     return () => {
       window.clearInterval(interval);

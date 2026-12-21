@@ -65,12 +65,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         timerRef.current = null;
         setWord(target);
       }
-    }, 62);
+    }, 93);
 
     burstRef.current = window.setTimeout(() => {
       setGlitching(false);
       burstRef.current = null;
-    }, 950);
+    }, 1425);
   };
 
   return (

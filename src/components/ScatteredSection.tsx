@@ -123,9 +123,9 @@ export const ScatteredSection: React.FC<ScatteredSectionProps> = ({ t }) => {
           <svg viewBox="0 0 800 760" preserveAspectRatio="xMidYMid meet">
             <defs>
               <linearGradient id="plStroke" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#5B8CFF" />
-                <stop offset="55%" stopColor="#A78BFA" />
-                <stop offset="100%" stopColor="#4ADE80" />
+                <stop offset="0%" style={{ stopColor: 'var(--accent-o)' }} />
+                <stop offset="55%" style={{ stopColor: 'var(--accent-c)' }} />
+                <stop offset="100%" style={{ stopColor: 'var(--accent-3)' }} />
               </linearGradient>
             </defs>
             <line className="pl-grid" x1="100" y1="355" x2="700" y2="355" />

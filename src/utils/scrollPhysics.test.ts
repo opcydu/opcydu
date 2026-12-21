@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  ANIM_SPEED_SCALE,
+  computeInnerSectionScrollTarget,
   computeNextSectionIndex,
   easeInOutQuint,
   findClosestSectionIndex,
@@ -32,3 +34,28 @@ test('computeNextSectionIndex clamps safely at start and end', () => {
   assert.equal(computeNextSectionIndex(4, 1, 5), null);
   assert.equal(computeNextSectionIndex(4, -1, 5), 3);
 });
+
+test('ANIM_SPEED_SCALE slows animations by 1.5x', () => {
+  assert.equal(ANIM_SPEED_SCALE, 1.5);
+});
+
+test('computeInnerSectionScrollTarget steps inside tall mobile sections and returns null at edges', () => {
+  // Fits in viewport -> flip directly
+  assert.equal(computeInnerSectionScrollTarget({ top: 0, bottom: 800 }, 1000, 800, 1), null);
+  assert.equal(computeInnerSectionScrollTarget({ top: 0, bottom: 800 }, 1000, 800, -1), null);
+
+  // Tall section overflowing below -> glide to its bottom
+  assert.equal(computeInnerSectionScrollTarget({ top: 0, bottom: 1200 }, 1000, 800, 1), 1400);
+  // Already at bottom of tall section -> flip to next section
+  assert.equal(computeInnerSectionScrollTarget({ top: -400, bottom: 800 }, 1400, 800, 1), null);
+
+  // Tall section overflowing above -> glide back to its top
+  assert.equal(computeInnerSectionScrollTarget({ top: -400, bottom: 800 }, 1400, 800, -1), 1000);
+  // Already at top of tall section -> flip to previous section
+  assert.equal(computeInnerSectionScrollTarget({ top: 0, bottom: 1200 }, 1000, 800, -1), null);
+
+  // Very tall section caps step size
+  const stepDown = computeInnerSectionScrollTarget({ top: 0, bottom: 3000 }, 1000, 800, 1);
+  assert.equal(stepDown, 1000 + 800 * 0.82);
+});
+

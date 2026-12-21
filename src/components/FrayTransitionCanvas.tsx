@@ -75,7 +75,7 @@ export const FrayTransitionCanvas = forwardRef<FrayTransitionHandle>(
         const isLight = document.documentElement.dataset.theme === 'light';
         const now = performance.now();
         const trailDir: 1 | -1 = dir === 1 ? -1 : 1;
-        const phaseRad = now * 0.0018 * dir;
+        const phaseRad = now * 0.0012 * dir;
         const ampScale = 0.65 + intensity * 0.65;
         const wakeDepth = 150 + 110 * intensity;
         const stepX = 24;

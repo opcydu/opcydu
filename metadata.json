@@ -1,6 +1,8 @@
 {
-  "name": "opcydu — IT Team",
-  "description": "opcydu — IT team building fast, crafted websites and interactive web apps.",
+  "name": "Remix UI Polish \u0026 Localization Tool",
+  "description": "Enhance cursors, fix text overflow, animate question boxes, unify logos, and add Polish, Russian, and English language support.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
