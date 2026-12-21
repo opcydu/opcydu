@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { Lang, LocaleDictionary } from '../data/i18n';
-import { GithubIcon, MailIcon } from './Icons';
+import { GithubSwitcher } from './GithubSwitcher';
+import { MailIcon } from './Icons';
 import { LangSwitcher } from './LangSwitcher';
 import { OCLogo } from './OCLogo';
 import { ThemeSwitcher, type ThemePref } from './ThemeSwitcher';
@@ -13,8 +14,6 @@ interface HeroSectionProps {
   onThemeChange: (next: ThemePref) => void;
   onNavigate: (id: string) => void;
 }
-
-const BUILD_TAGS = ['Landing Pages', 'Web Apps', 'Portfolios', 'E-commerce', 'Dashboards'];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   t,
@@ -131,16 +130,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <MailIcon />
           {t.hero.contactBtn}
         </a>
-        <a
-          href="https://github.com/opcydu"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn"
-          data-fly-github
-        >
-          <GithubIcon />
-          {t.hero.githubBtn}
-        </a>
+        <GithubSwitcher
+          label={t.hero.githubBtn}
+          authorTag={t.hero.githubAuthor}
+          coauthorTag={t.hero.githubCoauthor}
+          ariaLabel={t.hero.githubMenuLabel}
+          dataFlyAttr
+        />
         <LangSwitcher
           lang={lang}
           onChange={onLangChange}
@@ -163,7 +159,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="hero-build">
         <div className="hero-build-title">{t.hero.buildTitle}</div>
         <div className="hero-build-tags">
-          {BUILD_TAGS.map((tag) => (
+          {t.hero.buildTags.map((tag) => (
             <span key={tag} className="build-tag">
               {tag}
             </span>

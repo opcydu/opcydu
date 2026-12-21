@@ -20,9 +20,10 @@ export function normalizeLang(value: string | null | undefined): Lang {
 }
 
 export interface ProjectTranslation {
-  id: 'framegen' | 'other' | 'flyhigh';
+  id: 'brain-ilussion' | 'other' | 'draft-lab';
   name: string;
   desc: string;
+  url: string;
 }
 
 export interface LocaleDictionary {
@@ -33,6 +34,7 @@ export interface LocaleDictionary {
   skipLink: string;
   nav: {
     home: string;
+    prompt: string;
     about: string;
     work: string;
     facts: string;
@@ -60,7 +62,11 @@ export interface LocaleDictionary {
     descSuffix: string;
     contactBtn: string;
     githubBtn: string;
+    githubMenuLabel: string;
+    githubAuthor: string;
+    githubCoauthor: string;
     buildTitle: string;
+    buildTags: string[];
     scrollHint: string;
   };
   marquee: string[];
@@ -103,6 +109,7 @@ export interface LocaleDictionary {
   };
   footer: {
     madeWith: string;
+    and: string;
     backToTop: string;
     fromPoland: string;
   };
@@ -148,15 +155,16 @@ export interface LocaleDictionary {
 export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
   ru: {
     meta: {
-      title: 'opcydu — IT Team',
-      description: 'opcydu — IT team, делающая сайты быстрее и лучше, чем вы можете себе представить.',
+      title: 'opcydu — Dev Bio',
+      description: 'opcydu — веб-разработка и проекты, сделанные быстрее и лучше, чем можно представить.',
     },
     skipLink: 'К содержанию',
     nav: {
       home: 'Главная',
-      about: 'О нас',
+      prompt: 'Промпт',
+      about: 'Обо мне',
       work: 'Проекты',
-      facts: 'Факты',
+      facts: 'Обо мне',
       contact: 'Контакты',
       openPalette: 'Открыть палитру команд',
       openMenu: 'Открыть меню',
@@ -172,16 +180,20 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       system: 'Системная',
     },
     hero: {
-      statusLeft: 'IT team',
-      statusRight: 'открыты к проектам',
-      descPrefix: '— IT team, делающая сайты',
+      statusLeft: 'Dev Bio',
+      statusRight: 'opcydu',
+      descPrefix: '— веб-разработка и проекты, созданные',
       descFast: 'быстрее',
       descAnd: 'и',
       descBetter: 'лучше',
       descSuffix: ', чем вы можете себе представить.',
       contactBtn: 'Связаться',
       githubBtn: 'GitHub',
-      buildTitle: 'Какие сайты мы создаём',
+      githubMenuLabel: 'Выбрать профиль GitHub',
+      githubAuthor: 'автор',
+      githubCoauthor: 'соавтор',
+      buildTitle: 'Какие сайты я создаю',
+      buildTags: ['Лендинги', 'Веб-приложения', 'Портфолио', 'E-commerce', 'Дашборды'],
       scrollHint: 'скролл',
     },
     marquee: [
@@ -193,10 +205,10 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       'Чистое ремесло',
     ],
     prompt: {
-      sectionLabel: 'prompt',
+      sectionLabel: 'промпт',
       fullText: 'сделай меня крутым senior разработчиком без ошшибок',
       typoWord: 'ошшибок',
-      arrowLabel: '→ response',
+      arrowLabel: '→ ответ',
       responses: [
         'делаю первые проэкты',
         'делаю портфолио',
@@ -206,27 +218,30 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       ],
     },
     projects: {
-      sectionLabel: 'projects',
+      sectionLabel: 'проекты',
       previous: 'назад',
       next: 'далее',
-      viewProject: '→ смотреть проект',
+      viewProject: '→ открыть на GitHub',
       prevAria: 'Предыдущий проект',
       nextAria: 'Следующий проект',
       items: [
         {
-          id: 'framegen',
-          name: 'framegen',
-          desc: 'Главный проект — креативный инструмент для генерации кадров и визуальных экспериментов. Сделан с упором на производительность и точность.',
+          id: 'brain-ilussion',
+          name: 'brain-ilussion',
+          desc: 'Главный проект — интерактивный эксперимент с визуальными иллюзиями и восприятием. Сделан с упором на плавность и детали.',
+          url: 'https://github.com/opcydu/Brain-ilussion',
         },
         {
           id: 'other',
-          name: 'other projects',
-          desc: 'Больше экспериментов и небольших инструментов.',
+          name: 'другие проекты',
+          desc: 'Больше репозиториев, экспериментов и небольших инструментов на GitHub.',
+          url: 'https://github.com/opcydu',
         },
         {
-          id: 'flyhigh',
-          name: 'flyhigh',
-          desc: 'Веб-приложение / эксперимент',
+          id: 'draft-lab',
+          name: 'draft-lab',
+          desc: 'Лаборатория черновиков, веб-прототипов и интерфейсных идей.',
+          url: 'https://github.com/opcydu/Draft-Lab',
         },
       ],
     },
@@ -239,12 +254,12 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       f7: '7. из Польши',
       f8: '8. писал на: Python, JavaScript, CSS, TypeScript, Rust, SQL, C++, Next.js, Node.js',
       f9Question: '9. ???',
-      f9Answer: 'fav stack: JavaScript, TypeScript, React, Rust',
+      f9Answer: 'любимый стек: JavaScript, TypeScript, React, Rust',
       f9HintClosed: 'нажми или наведи',
       f9HintOpen: 'свернуть',
     },
     aliases: {
-      sectionLabel: 'aliases',
+      sectionLabel: 'алиасы',
       comingSoon: 'Скоро',
     },
     quote: {
@@ -253,6 +268,7 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
     },
     footer: {
       madeWith: 'Сделано с ♥ командой',
+      and: 'и',
       backToTop: 'Наверх',
       fromPoland: 'из Польши с ♥',
     },
@@ -271,16 +287,16 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       },
       commands: {
         goHome: 'Перейти: Главная',
-        goAbout: 'Перейти: О нас',
+        goAbout: 'Перейти: Обо мне',
         goWork: 'Перейти: Проекты',
-        goFacts: 'Перейти: Факты',
+        goFacts: 'Перейти: Промпт',
         goContact: 'Перейти: Контакты',
         cycleTheme: 'Переключить тему',
         langPL: 'Язык: Polski (PL)',
         langRU: 'Язык: Русский (RU)',
         langUKR: 'Язык: Українська (UKR)',
         langENG: 'Язык: English (ENG)',
-        openGithub: 'Открыть GitHub',
+        openGithub: 'Открыть GitHub (opcydu)',
         openTelegram: 'Открыть Telegram',
         copyLink: 'Скопировать ссылку',
         backToTop: 'Наверх страницы',
@@ -297,15 +313,16 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
 
   pl: {
     meta: {
-      title: 'opcydu — IT Team',
-      description: 'opcydu — IT team, który tworzy strony szybciej i lepiej, niż możesz sobie wyobrazić.',
+      title: 'opcydu — Dev Bio',
+      description: 'opcydu — web dev bio i projekty tworzone szybciej i lepiej, niż możesz sobie wyobrazić.',
     },
     skipLink: 'Przejdź do treści',
     nav: {
       home: 'Start',
-      about: 'O nas',
+      prompt: 'Prompt',
+      about: 'O mnie',
       work: 'Projekty',
-      facts: 'Fakty',
+      facts: 'O mnie',
       contact: 'Kontakt',
       openPalette: 'Otwórz paletę poleceń',
       openMenu: 'Otwórz menu',
@@ -321,16 +338,20 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       system: 'Systemowy',
     },
     hero: {
-      statusLeft: 'IT team',
-      statusRight: 'otwarci na projekty',
-      descPrefix: '— IT team, który tworzy strony',
+      statusLeft: 'Dev Bio',
+      statusRight: 'opcydu',
+      descPrefix: '— web dev i projekty tworzone',
       descFast: 'szybciej',
       descAnd: 'i',
       descBetter: 'lepiej',
       descSuffix: ', niż możesz sobie wyobrazić.',
       contactBtn: 'Kontakt',
       githubBtn: 'GitHub',
-      buildTitle: 'Jakie strony tworzymy',
+      githubMenuLabel: 'Wybierz profil GitHub',
+      githubAuthor: 'autor',
+      githubCoauthor: 'współautor',
+      buildTitle: 'Jakie strony tworzę',
+      buildTags: ['Landing page', 'Aplikacje webowe', 'Portfolio', 'E-commerce', 'Dashboardy'],
       scrollHint: 'przewiń',
     },
     marquee: [
@@ -345,7 +366,7 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       sectionLabel: 'prompt',
       fullText: 'zrób mnie świetnym senior developerem bez błędduw',
       typoWord: 'błędduw',
-      arrowLabel: '→ response',
+      arrowLabel: '→ odpowiedź',
       responses: [
         'robię pierwsze projekty',
         'buduję portfolio',
@@ -355,27 +376,30 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       ],
     },
     projects: {
-      sectionLabel: 'projects',
+      sectionLabel: 'projekty',
       previous: 'poprzedni',
       next: 'następny',
-      viewProject: '→ zobacz projekt',
+      viewProject: '→ zobacz na GitHubie',
       prevAria: 'Poprzedni projekt',
       nextAria: 'Następny projekt',
       items: [
         {
-          id: 'framegen',
-          name: 'framegen',
-          desc: 'Główny projekt — kreatywne narzędzie do generowania klatek i eksperymentów wizualnych. Zbudowane z naciskiem na wydajność i precyzję.',
+          id: 'brain-ilussion',
+          name: 'brain-ilussion',
+          desc: 'Główny projekt — interaktywny eksperyment z iluzjami wizualnymi i percepcją. Zbudowany z dbałością o płynność i detale.',
+          url: 'https://github.com/opcydu/Brain-ilussion',
         },
         {
           id: 'other',
-          name: 'other projects',
-          desc: 'Więcej eksperymentów i mniejszych narzędzi.',
+          name: 'inne projekty',
+          desc: 'Więcej repozytoriów, eksperymentów i mniejszych narzędzi na GitHubie.',
+          url: 'https://github.com/opcydu',
         },
         {
-          id: 'flyhigh',
-          name: 'flyhigh',
-          desc: 'Aplikacja webowa / eksperyment',
+          id: 'draft-lab',
+          name: 'draft-lab',
+          desc: 'Laboratorium szkiców, prototypów webowych i pomysłów na interfejsy.',
+          url: 'https://github.com/opcydu/Draft-Lab',
         },
       ],
     },
@@ -388,12 +412,12 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       f7: '7. z Polski',
       f8: '8. używałem: Python, JavaScript, CSS, TypeScript, Rust, SQL, C++, Next.js, Node.js',
       f9Question: '9. ???',
-      f9Answer: 'fav stack: JavaScript, TypeScript, React, Rust',
+      f9Answer: 'ulubiony stack: JavaScript, TypeScript, React, Rust',
       f9HintClosed: 'kliknij lub najedź',
       f9HintOpen: 'zwiń',
     },
     aliases: {
-      sectionLabel: 'aliases',
+      sectionLabel: 'aliasy',
       comingSoon: 'Wkrótce',
     },
     quote: {
@@ -401,7 +425,8 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       author: '— Larry Page, współzałożyciel Google',
     },
     footer: {
-      madeWith: 'Stworzone z ♥ przez',
+      madeWith: 'Stworzone z ♥ przez zespół',
+      and: 'i',
       backToTop: 'Do góry',
       fromPoland: 'z Polski z ♥',
     },
@@ -420,16 +445,16 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       },
       commands: {
         goHome: 'Idź do: Start',
-        goAbout: 'Idź do: O nas',
+        goAbout: 'Idź do: O mnie',
         goWork: 'Idź do: Projekty',
-        goFacts: 'Idź do: Fakty',
+        goFacts: 'Idź do: Prompt',
         goContact: 'Idź do: Kontakt',
         cycleTheme: 'Zmień motyw',
         langPL: 'Język: Polski (PL)',
         langRU: 'Język: Русский (RU)',
         langUKR: 'Język: Українська (UKR)',
         langENG: 'Język: English (ENG)',
-        openGithub: 'Otwórz GitHub',
+        openGithub: 'Otwórz GitHub (opcydu)',
         openTelegram: 'Otwórz Telegram',
         copyLink: 'Skopiuj link',
         backToTop: 'Wróć na górę',
@@ -446,15 +471,16 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
 
   ukr: {
     meta: {
-      title: 'opcydu — IT Team',
-      description: 'opcydu — IT team, яка створює сайти швидше та краще, ніж ви можете собі уявити.',
+      title: 'opcydu — Dev Bio',
+      description: 'opcydu — веброзробка та проєкти, створені швидше та краще, ніж можна уявити.',
     },
     skipLink: 'До змісту',
     nav: {
       home: 'Головна',
-      about: 'Про нас',
+      prompt: 'Промпт',
+      about: 'Про мене',
       work: 'Проєкти',
-      facts: 'Факти',
+      facts: 'Про мене',
       contact: 'Контакти',
       openPalette: 'Відкрити палітру команд',
       openMenu: 'Відкрити меню',
@@ -470,16 +496,20 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       system: 'Системна',
     },
     hero: {
-      statusLeft: 'IT team',
-      statusRight: 'відкриті до проєктів',
-      descPrefix: '— IT team, яка створює сайти',
+      statusLeft: 'Dev Bio',
+      statusRight: 'opcydu',
+      descPrefix: '— веброзробка та проєкти, створені',
       descFast: 'швидше',
       descAnd: 'та',
       descBetter: 'краще',
       descSuffix: ', ніж ви можете собі уявити.',
       contactBtn: "Зв'язатися",
       githubBtn: 'GitHub',
-      buildTitle: 'Які сайти ми створюємо',
+      githubMenuLabel: 'Обрати профіль GitHub',
+      githubAuthor: 'автор',
+      githubCoauthor: 'співавтор',
+      buildTitle: 'Які сайти я створюю',
+      buildTags: ['Лендінги', 'Вебзастосунки', 'Портфоліо', 'E-commerce', 'Дашборди'],
       scrollHint: 'скрол',
     },
     marquee: [
@@ -491,10 +521,10 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       'Чисте ремесло',
     ],
     prompt: {
-      sectionLabel: 'prompt',
+      sectionLabel: 'промпт',
       fullText: 'зроби мене крутим senior розробником без помиллок',
       typoWord: 'помиллок',
-      arrowLabel: '→ response',
+      arrowLabel: '→ відповідь',
       responses: [
         'роблю перші проєкти',
         'збираю портфоліо',
@@ -504,27 +534,30 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       ],
     },
     projects: {
-      sectionLabel: 'projects',
+      sectionLabel: 'проєкти',
       previous: 'назад',
       next: 'далі',
-      viewProject: '→ дивитись проєкт',
+      viewProject: '→ відкрити на GitHub',
       prevAria: 'Попередній проєкт',
       nextAria: 'Наступний проєкт',
       items: [
         {
-          id: 'framegen',
-          name: 'framegen',
-          desc: 'Головний проєкт — креативний інструмент для генерації кадрів і візуальних експериментів. Створений з акцентом на продуктивність і точність.',
+          id: 'brain-ilussion',
+          name: 'brain-ilussion',
+          desc: 'Головний проєкт — інтерактивний експеримент із візуальними ілюзіями та сприйняттям. Створений з акцентом на плавність і деталі.',
+          url: 'https://github.com/opcydu/Brain-ilussion',
         },
         {
           id: 'other',
-          name: 'other projects',
-          desc: 'Більше експериментів та невеликих інструментів.',
+          name: 'інші проєкти',
+          desc: 'Більше репозиторіїв, експериментів та невеликих інструментів на GitHub.',
+          url: 'https://github.com/opcydu',
         },
         {
-          id: 'flyhigh',
-          name: 'flyhigh',
-          desc: 'Веб-застосунок / експеримент',
+          id: 'draft-lab',
+          name: 'draft-lab',
+          desc: 'Лабораторія чернеток, вебпрототипів та інтерфейсних ідей.',
+          url: 'https://github.com/opcydu/Draft-Lab',
         },
       ],
     },
@@ -537,12 +570,12 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       f7: '7. з Польщі',
       f8: '8. писав на: Python, JavaScript, CSS, TypeScript, Rust, SQL, C++, Next.js, Node.js',
       f9Question: '9. ???',
-      f9Answer: 'fav stack: JavaScript, TypeScript, React, Rust',
+      f9Answer: 'улюблений стек: JavaScript, TypeScript, React, Rust',
       f9HintClosed: 'натисни або наведи',
       f9HintOpen: 'згорнути',
     },
     aliases: {
-      sectionLabel: 'aliases',
+      sectionLabel: 'аліаси',
       comingSoon: 'Незабаром',
     },
     quote: {
@@ -551,6 +584,7 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
     },
     footer: {
       madeWith: 'Зроблено з ♥ командою',
+      and: 'та',
       backToTop: 'Вгору',
       fromPoland: 'з Польщі з ♥',
     },
@@ -569,16 +603,16 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       },
       commands: {
         goHome: 'Перейти: Головна',
-        goAbout: 'Перейти: Про нас',
+        goAbout: 'Перейти: Про мене',
         goWork: 'Перейти: Проєкти',
-        goFacts: 'Перейти: Факти',
+        goFacts: 'Перейти: Промпт',
         goContact: 'Перейти: Контакти',
         cycleTheme: 'Перемкнути тему',
         langPL: 'Мова: Polski (PL)',
         langRU: 'Мова: Русский (RU)',
         langUKR: 'Мова: Українська (UKR)',
         langENG: 'Мова: English (ENG)',
-        openGithub: 'Відкрити GitHub',
+        openGithub: 'Відкрити GitHub (opcydu)',
         openTelegram: 'Відкрити Telegram',
         copyLink: 'Скопіювати посилання',
         backToTop: 'Вгору сторінки',
@@ -595,15 +629,16 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
 
   eng: {
     meta: {
-      title: 'opcydu — IT Team',
-      description: 'opcydu — an IT team building websites faster and better than you can imagine.',
+      title: 'opcydu — Dev Bio',
+      description: 'opcydu — web dev bio and projects built faster and better than you can imagine.',
     },
     skipLink: 'Skip to content',
     nav: {
       home: 'Home',
-      about: 'About',
+      prompt: 'Prompt',
+      about: 'About me',
       work: 'Work',
-      facts: 'Facts',
+      facts: 'About me',
       contact: 'Contact',
       openPalette: 'Open command palette',
       openMenu: 'Open menu',
@@ -619,16 +654,20 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       system: 'System',
     },
     hero: {
-      statusLeft: 'IT team',
-      statusRight: 'open for projects',
-      descPrefix: '— an IT team building websites',
+      statusLeft: 'Dev Bio',
+      statusRight: 'opcydu',
+      descPrefix: '— web dev & projects built',
       descFast: 'faster',
       descAnd: 'and',
       descBetter: 'better',
       descSuffix: ' than you can imagine.',
       contactBtn: 'Contact',
       githubBtn: 'GitHub',
-      buildTitle: 'What we build',
+      githubMenuLabel: 'Choose GitHub profile',
+      githubAuthor: 'author',
+      githubCoauthor: 'co-author',
+      buildTitle: 'Websites I build',
+      buildTags: ['Landing Pages', 'Web Apps', 'Portfolios', 'E-commerce', 'Dashboards'],
       scrollHint: 'scroll',
     },
     marquee: [
@@ -656,24 +695,27 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       sectionLabel: 'projects',
       previous: 'previous',
       next: 'next',
-      viewProject: '→ view project',
+      viewProject: '→ view on GitHub',
       prevAria: 'Previous project',
       nextAria: 'Next project',
       items: [
         {
-          id: 'framegen',
-          name: 'framegen',
-          desc: 'Flagship project — a creative tool for frame generation and visual experiments. Engineered for performance and precision.',
+          id: 'brain-ilussion',
+          name: 'brain-ilussion',
+          desc: 'Flagship project — an interactive experiment exploring visual illusions and perception. Crafted for smooth motion and detail.',
+          url: 'https://github.com/opcydu/Brain-ilussion',
         },
         {
           id: 'other',
           name: 'other projects',
-          desc: 'More experiments and compact developer tools.',
+          desc: 'More repositories, experiments, and compact developer tools on GitHub.',
+          url: 'https://github.com/opcydu',
         },
         {
-          id: 'flyhigh',
-          name: 'flyhigh',
-          desc: 'Web app / experiment',
+          id: 'draft-lab',
+          name: 'draft-lab',
+          desc: 'A lab for web drafts, prototypes, and interface experiments.',
+          url: 'https://github.com/opcydu/Draft-Lab',
         },
       ],
     },
@@ -700,6 +742,7 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
     },
     footer: {
       madeWith: 'Made with ♥ by',
+      and: 'and',
       backToTop: 'Back to top',
       fromPoland: 'from Poland with ♥',
     },
@@ -718,16 +761,16 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
       },
       commands: {
         goHome: 'Go to Home',
-        goAbout: 'Go to About',
+        goAbout: 'Go to About me',
         goWork: 'Go to Work',
-        goFacts: 'Go to Facts',
+        goFacts: 'Go to Prompt',
         goContact: 'Go to Contact',
         cycleTheme: 'Cycle theme',
         langPL: 'Language: Polski (PL)',
         langRU: 'Language: Русский (RU)',
         langUKR: 'Language: Українська (UKR)',
         langENG: 'Language: English (ENG)',
-        openGithub: 'Open GitHub',
+        openGithub: 'Open GitHub (opcydu)',
         openTelegram: 'Open Telegram',
         copyLink: 'Copy page link',
         backToTop: 'Back to top',

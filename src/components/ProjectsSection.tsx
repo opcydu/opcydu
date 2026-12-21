@@ -6,89 +6,98 @@ interface ProjectsSectionProps {
   t: LocaleDictionary;
 }
 
-const ProjectArtwork: React.FC<{ kind: ProjectTranslation['id']; suffix: string }> = ({
-  kind,
-  suffix,
-}) => {
-  if (kind === 'framegen') {
-    const patternId = `fg-frames-${suffix}`;
-    const scanId = `fg-scan-g-${suffix}`;
+const ProjectArtwork: React.FC<{
+  kind: ProjectTranslation['id'];
+  suffix: string;
+}> = ({ kind, suffix }) => {
+  if (kind === 'brain-ilussion') {
+    const bgId = `bi-bg-${suffix}`;
+    const ringId = `bi-ring-${suffix}`;
     return (
       <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <pattern id={patternId} width="50" height="50" patternUnits="userSpaceOnUse">
-            <rect width="50" height="50" fill="#0C0F14" />
-            <rect x="3" y="3" width="44" height="44" fill="#5B8CFF" opacity="0.34" />
-            <rect x="8" y="8" width="34" height="34" fill="#A78BFA" opacity="0.55" />
-          </pattern>
-          <linearGradient id={scanId} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#22D3EE" stopOpacity="0" />
-            <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#22D3EE" stopOpacity="0" />
+          <radialGradient id={bgId} cx="0.5" cy="0.5" r="0.65">
+            <stop offset="0%" stopColor="#1B2238" />
+            <stop offset="100%" stopColor="#0A0D14" />
+          </radialGradient>
+          <linearGradient id={ringId} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#5B8CFF" />
+            <stop offset="55%" stopColor="#A78BFA" />
+            <stop offset="100%" stopColor="#5B8CFF" />
           </linearGradient>
         </defs>
-        <rect width="400" height="240" fill={`url(#${patternId})`} />
-        <rect className="fg-scan" x="0" y="0" width="400" height="3" fill={`url(#${scanId})`} />
+        <rect width="400" height="240" fill={`url(#${bgId})`} />
+        <g fill="none" stroke={`url(#${ringId})`} opacity="0.62">
+          <ellipse cx="200" cy="120" rx="170" ry="96" strokeWidth="1.2" strokeDasharray="6 8" />
+          <ellipse cx="200" cy="120" rx="138" ry="76" strokeWidth="1.4" />
+          <ellipse cx="200" cy="120" rx="108" ry="56" strokeWidth="1.6" strokeDasharray="10 6" />
+          <ellipse cx="200" cy="120" rx="76" ry="38" strokeWidth="1.8" opacity="0.85" />
+          <circle cx="200" cy="120" r="92" strokeWidth="0.9" opacity="0.35" />
+          <circle cx="200" cy="120" r="142" strokeWidth="0.9" opacity="0.25" />
+        </g>
+        <g fill="#A78BFA" opacity="0.55">
+          <circle cx="94" cy="120" r="3" />
+          <circle cx="306" cy="120" r="3" />
+          <circle cx="200" cy="44" r="3" />
+          <circle cx="200" cy="196" r="3" />
+        </g>
         <text
           x="200"
-          y="132"
+          y="130"
           textAnchor="middle"
           fontFamily="IBM Plex Mono, monospace"
           fontWeight="700"
-          fontSize="52"
+          fontSize="32"
           fill="#EDEFF5"
-          letterSpacing="-2"
+          letterSpacing="-1"
         >
-          FRAMEGEN
+          BRAIN-ILUSSION
         </text>
       </svg>
     );
   }
 
-  if (kind === 'flyhigh') {
-    const skyId = `fh-sky-${suffix}`;
-    const sunId = `fh-sun-${suffix}`;
+  if (kind === 'draft-lab') {
+    const bgId = `dl-bg-${suffix}`;
+    const gridId = `dl-grid-${suffix}`;
     return (
       <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id={skyId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#5B8CFF" />
-            <stop offset="100%" stopColor="#A78BFA" />
+          <linearGradient id={bgId} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#141C30" />
+            <stop offset="100%" stopColor="#261C45" />
           </linearGradient>
-          <radialGradient id={sunId} cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0%" stopColor="#EDEFF5" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#EDEFF5" stopOpacity="0" />
-          </radialGradient>
+          <pattern id={gridId} width="24" height="24" patternUnits="userSpaceOnUse">
+            <path
+              d="M 24 0 L 0 0 0 24"
+              fill="none"
+              stroke="#A78BFA"
+              strokeWidth="0.6"
+              strokeOpacity="0.24"
+            />
+          </pattern>
         </defs>
-        <rect width="400" height="240" fill={`url(#${skyId})`} />
-        <circle cx="310" cy="150" r="70" fill={`url(#${sunId})`} />
-        <ellipse cx="80" cy="70" rx="42" ry="10" fill="#EDEFF5" opacity="0.46" />
-        <ellipse cx="320" cy="60" rx="52" ry="12" fill="#EDEFF5" opacity="0.36" />
-        <path
-          className="fh-dash"
-          d="M20 210 C 100 110, 240 70, 380 40"
-          fill="none"
-          stroke="#EDEFF5"
-          strokeOpacity="0.75"
-          strokeWidth="1.5"
-          strokeDasharray="5 8"
-        />
-        <g transform="translate(360 46) rotate(-12)">
-          <g className="fh-plane">
-            <path d="M0 0 L20 7 L0 14 L6 7 Z" fill="#EDEFF5" />
-          </g>
+        <rect width="400" height="240" fill={`url(#${bgId})`} />
+        <rect width="400" height="240" fill={`url(#${gridId})`} />
+        <g stroke="#5B8CFF" fill="none" strokeWidth="1.4" opacity="0.72">
+          <rect x="46" y="42" width="128" height="84" rx="8" strokeDasharray="5 5" />
+          <rect x="206" y="64" width="146" height="104" rx="10" stroke="#A78BFA" />
+          <path d="M 46 184 Q 140 124 220 172 T 360 156" stroke="#EDEFF5" strokeOpacity="0.55" />
+          <line x1="174" y1="84" x2="206" y2="84" stroke="#5B8CFF" />
+          <circle cx="174" cy="84" r="3" fill="#5B8CFF" />
+          <circle cx="206" cy="84" r="3" fill="#A78BFA" />
         </g>
         <text
           x="200"
-          y="215"
+          y="212"
           textAnchor="middle"
           fontFamily="IBM Plex Mono, monospace"
           fontWeight="700"
           fontSize="30"
           fill="#EDEFF5"
-          letterSpacing="-1"
+          letterSpacing="-0.5"
         >
-          FLYHIGH
+          DRAFT-LAB
         </text>
       </svg>
     );
@@ -107,17 +116,6 @@ const ProjectArtwork: React.FC<{ kind: ProjectTranslation['id']; suffix: string 
         <rect x="154" y="104" width="120" height="112" fill="#EDEFF5" />
         <rect x="284" y="104" width="92" height="112" fill="#5B8CFF" />
       </g>
-      <text
-        x="214"
-        y="175"
-        textAnchor="middle"
-        fontFamily="IBM Plex Mono, monospace"
-        fontWeight="700"
-        fontSize="22"
-        fill="#0C0F14"
-      >
-        OTHER
-      </text>
     </svg>
   );
 };
@@ -128,7 +126,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ t }) => {
   const [displayIdx, setDisplayIdx] = useState(0);
   const [phase, setPhase] = useState<'idle' | 'leaving' | 'entering'>('idle');
   const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLAnchorElement>(null);
   const timerRef = useRef<number | null>(null);
 
   const n = projects.length;
@@ -182,7 +180,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ t }) => {
     swapDisplay(target);
   };
 
-  const handleStageMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handleStageMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
     if (e.pointerType === 'touch') return;
     const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -239,11 +237,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ t }) => {
           </div>
         </button>
 
-        <div
+        <a
           className="project-card main"
-          ref={stageRef}
+          href={activeProject.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          ref={stageRef as React.RefObject<HTMLAnchorElement>}
           onPointerMove={handleStageMove}
           onPointerLeave={handleStageLeave}
+          aria-label={`${activeProject.name} — ${t.projects.viewProject}`}
         >
           <div className={`project-visual ${stageClass}`}>
             <ProjectArtwork kind={activeProject.id} suffix="center" />
@@ -264,7 +266,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ t }) => {
               />
             </div>
           </div>
-        </div>
+        </a>
 
         <button
           className="project-card project-side"

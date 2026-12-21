@@ -32,8 +32,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const links = [
     { id: 'hero', label: t.nav.home },
-    { id: 'prompt', label: t.nav.about },
+    { id: 'prompt', label: t.nav.prompt },
     { id: 'projects', label: t.nav.work },
+    { id: 'scattered', label: t.nav.about },
     { id: 'aliases', label: t.nav.contact },
   ];
 
@@ -42,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <a
         href="#hero"
         className="nav-logo"
-        aria-label="opcydu home"
+        aria-label={`opcydu — ${t.nav.home}`}
         onClick={(e) => {
           e.preventDefault();
           onNavigate('hero');

@@ -23,7 +23,25 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({ t, onBackToTop }) 
             <span className="c">pcydu</span>
           </div>
           <div className="footer-copy">
-            {t.footer.madeWith} <span className="author">opcydu</span> — © {year}
+            {t.footer.madeWith}{' '}
+            <a
+              className="author"
+              href="https://github.com/opcydu"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              opcydu
+            </a>{' '}
+            {t.footer.and}{' '}
+            <a
+              className="author"
+              href="https://github.com/vl4dlm4o"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              vl4dlm4o
+            </a>{' '}
+            — © {year}
           </div>
           <button className="footer-top" type="button" onClick={onBackToTop}>
             {t.footer.backToTop}

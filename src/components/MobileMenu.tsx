@@ -20,9 +20,9 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
 }) => {
   const links = [
     { id: 'hero', num: '01', label: t.nav.home, delay: '0ms' },
-    { id: 'prompt', num: '02', label: t.nav.about, delay: '60ms' },
+    { id: 'prompt', num: '02', label: t.nav.prompt, delay: '60ms' },
     { id: 'projects', num: '03', label: t.nav.work, delay: '120ms' },
-    { id: 'scattered', num: '04', label: t.nav.facts, delay: '180ms' },
+    { id: 'scattered', num: '04', label: t.nav.about, delay: '180ms' },
     { id: 'aliases', num: '05', label: t.nav.contact, delay: '240ms' },
   ];
 

@@ -730,9 +730,9 @@ export default function App() {
 
   const dotItems = [
     { id: 'hero', label: t.nav.home },
-    { id: 'prompt', label: t.nav.about },
+    { id: 'prompt', label: t.nav.prompt },
     { id: 'projects', label: t.nav.work },
-    { id: 'scattered', label: t.nav.facts },
+    { id: 'scattered', label: t.nav.about },
     { id: 'aliases', label: t.nav.contact },
   ];
 

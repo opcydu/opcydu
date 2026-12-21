@@ -118,25 +118,159 @@ export const ScatteredSection: React.FC<ScatteredSectionProps> = ({ t }) => {
               d="M 115 177 Q 190 145 235 118.5 Q 280 92 325 86.5 Q 370 81 403 100 Q 436 119 463 127 Q 490 135 556 129.5 Q 622 124 646 140 Q 670 156 682 166.5 Q 694 177 694 214.5 Q 694 252 685 284 Q 676 316 685 342.5 Q 694 369 682 396 Q 670 423 685 460 Q 700 497 688 524 Q 676 551 649 567 Q 622 583 619 609.5 Q 616 636 625 662.5 Q 634 689 607 684 Q 580 679 562 668 Q 544 657 529 662.5 Q 514 668 490 673.5 Q 466 679 457 679 Q 448 679 439 668 Q 430 657 412 652 Q 394 647 385 636 Q 376 625 364 614.5 Q 352 604 340 593.5 Q 328 583 322 572.5 Q 316 562 307 556.5 Q 298 551 286 551 Q 274 551 265 540.5 Q 256 530 247 524.5 Q 238 519 226 513.5 Q 214 508 202 502.5 Q 190 497 175 492 Q 160 487 154 492 Q 148 497 145 492 Q 142 487 142 471 Q 142 455 139 433.5 Q 136 412 136 390.5 Q 136 369 133 348 Q 130 327 133 311 Q 136 295 130 284 Q 124 273 121 257 Q 118 241 115 225 Q 112 209 113.5 193 Z"
             />
             <g className="pl-cities">
-              <circle cx="520" cy="355" r="5" />
-              <text x="532" y="359">
-                Warsaw
+              <circle className="is-capital" cx="520" cy="355" r="4.8" />
+              <text x="530" y="359">
+                Warszawa
               </text>
-              <circle cx="456" cy="587" r="4" />
-              <text x="468" y="591">
-                Kraków
+
+              <circle cx="304" cy="130" r="2.3" />
+              <text x="296" y="133" textAnchor="end">
+                Słupsk
               </text>
-              <circle cx="379" cy="129" r="4" />
-              <text x="391" y="133">
+
+              <circle cx="234" cy="162" r="2.4" />
+              <text x="226" y="165" textAnchor="end">
+                Koszalin
+              </text>
+
+              <circle cx="379" cy="129" r="3.6" />
+              <text x="389" y="133">
                 Gdańsk
               </text>
-              <circle cx="276" cy="336" r="4" />
-              <text x="288" y="340">
+
+              <circle cx="434" cy="152" r="2.4" />
+              <text x="442" y="155">
+                Elbląg
+              </text>
+
+              <circle cx="496" cy="192" r="3" />
+              <text x="506" y="196">
+                Olsztyn
+              </text>
+
+              <circle cx="628" cy="174" r="2.3" />
+              <text x="620" y="177" textAnchor="end">
+                Suwałki
+              </text>
+
+              <circle cx="164" cy="222" r="3.2" />
+              <text x="174" y="226">
+                Szczecin
+              </text>
+
+              <circle cx="568" cy="232" r="2.3" />
+              <text x="560" y="235" textAnchor="end">
+                Łomża
+              </text>
+
+              <circle cx="640" cy="264" r="3.2" />
+              <text x="630" y="268" textAnchor="end">
+                Białystok
+              </text>
+
+              <circle cx="332" cy="242" r="3" />
+              <text x="322" y="246" textAnchor="end">
+                Bydgoszcz
+              </text>
+
+              <circle cx="378" cy="266" r="2.8" />
+              <text x="388" y="270">
+                Toruń
+              </text>
+
+              <circle cx="176" cy="284" r="2.4" />
+              <text x="185" y="287">
+                Gorzów
+              </text>
+
+              <circle cx="434" cy="286" r="2.4" />
+              <text x="442" y="289">
+                Płock
+              </text>
+
+              <circle cx="276" cy="336" r="3.4" />
+              <text x="266" y="340" textAnchor="end">
                 Poznań
               </text>
-              <circle cx="282" cy="475" r="4" />
-              <text x="294" y="479">
+
+              <circle cx="172" cy="414" r="2.8" />
+              <text x="182" y="418">
+                Zielona Góra
+              </text>
+
+              <circle cx="346" cy="438" r="2.4" />
+              <text x="338" y="441" textAnchor="end">
+                Kalisz
+              </text>
+
+              <circle cx="438" cy="422" r="3.2" />
+              <text x="448" y="426">
+                Łódź
+              </text>
+
+              <circle cx="526" cy="438" r="2.5" />
+              <text x="535" y="441">
+                Radom
+              </text>
+
+              <circle cx="614" cy="458" r="3.2" />
+              <text x="604" y="462" textAnchor="end">
+                Lublin
+              </text>
+
+              <circle cx="282" cy="475" r="3.6" />
+              <text x="272" y="479" textAnchor="end">
                 Wrocław
+              </text>
+
+              <circle cx="228" cy="506" r="2.3" />
+              <text x="237" y="509">
+                Wałbrzych
+              </text>
+
+              <circle cx="396" cy="488" r="2.5" />
+              <text x="405" y="491">
+                Częstochowa
+              </text>
+
+              <circle cx="342" cy="512" r="2.6" />
+              <text x="352" y="516">
+                Opole
+              </text>
+
+              <circle cx="512" cy="500" r="2.8" />
+              <text x="522" y="504">
+                Kielce
+              </text>
+
+              <circle cx="650" cy="514" r="2.3" />
+              <text x="642" y="517" textAnchor="end">
+                Zamość
+              </text>
+
+              <circle cx="394" cy="552" r="3.2" />
+              <text x="384" y="556" textAnchor="end">
+                Katowice
+              </text>
+
+              <circle cx="592" cy="558" r="3" />
+              <text x="582" y="562" textAnchor="end">
+                Rzeszów
+              </text>
+
+              <circle cx="404" cy="608" r="2.3" />
+              <text x="412" y="611">
+                Bielsko-Biała
+              </text>
+
+              <circle cx="456" cy="587" r="3.6" />
+              <text x="466" y="591">
+                Kraków
+              </text>
+
+              <circle cx="456" cy="634" r="2.3" />
+              <text x="456" y="647" textAnchor="middle">
+                Zakopane
               </text>
             </g>
             <text className="pl-coord" x="620" y="735">
