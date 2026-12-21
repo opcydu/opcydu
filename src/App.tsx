@@ -9,7 +9,6 @@ import {
   type FrayTransitionHandle,
 } from './components/FrayTransitionCanvas';
 import { HeroSection } from './components/HeroSection';
-import { Marquee } from './components/Marquee';
 import { MobileMenu } from './components/MobileMenu';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -824,7 +823,6 @@ export default function App() {
           onThemeChange={handleThemeChange}
           onNavigate={scrollToId}
         />
-        <Marquee items={t.marquee} />
         <PromptSection t={t} lang={lang} />
         <ProjectsSection t={t} />
         <ScatteredSection t={t} />
