@@ -79,6 +79,7 @@ export interface LocaleDictionary {
   };
   projects: {
     sectionLabel: string;
+    otherLabel: string;
     previous: string;
     next: string;
     viewProject: string;
@@ -219,6 +220,7 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
     },
     projects: {
       sectionLabel: 'проекты',
+      otherLabel: 'ЕЩЁ',
       previous: 'назад',
       next: 'далее',
       viewProject: '→ открыть на GitHub',
@@ -377,6 +379,7 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
     },
     projects: {
       sectionLabel: 'projekty',
+      otherLabel: 'INNE',
       previous: 'poprzedni',
       next: 'następny',
       viewProject: '→ zobacz na GitHubie',
@@ -535,6 +538,7 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
     },
     projects: {
       sectionLabel: 'проєкти',
+      otherLabel: 'ІНШІ',
       previous: 'назад',
       next: 'далі',
       viewProject: '→ відкрити на GitHub',
@@ -693,6 +697,7 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
     },
     projects: {
       sectionLabel: 'projects',
+      otherLabel: 'OTHER',
       previous: 'previous',
       next: 'next',
       viewProject: '→ view on GitHub',
