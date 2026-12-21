@@ -48,3 +48,4 @@ npm run build
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6C63FF,50:302B63,100:07080B&height=120&section=footer&animation=twinkling" width="100%" alt="" />
 
 </div>
+один
