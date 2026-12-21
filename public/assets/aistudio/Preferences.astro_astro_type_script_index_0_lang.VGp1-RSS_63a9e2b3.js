@@ -1,0 +1,1 @@
+import{i as e}from"./preference.BzfC3pih.js";for(let t of document.querySelectorAll(`[data-preferences]`))e(t);

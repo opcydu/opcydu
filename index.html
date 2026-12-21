@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru" data-theme="dark" data-theme-pref="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>opcydu — IT Team</title>
+    <meta name="description" content="opcydu — IT team building fast, crafted websites and interactive web apps." />
+    <meta property="og:title" content="opcydu — IT Team" />
+    <meta property="og:description" content="opcydu — IT team building fast, crafted websites and interactive web apps." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#07080B" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var pref = 'system';
+        try {
+          var stored = localStorage.getItem('opcydu:theme');
+          if (stored === 'light' || stored === 'dark' || stored === 'system') pref = stored;
+        } catch (e) {}
+        var systemDark = false;
+        try {
+          systemDark = !!window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (e) {}
+        root.dataset.theme = pref === 'dark' || (pref === 'system' && systemDark) ? 'dark' : 'light';
+        root.dataset.themePref = pref;
+        try {
+          var lang = localStorage.getItem('opcydu:lang');
+          if (lang === 'pl' || lang === 'ru' || lang === 'ukr' || lang === 'eng') {
+            root.lang = lang === 'eng' ? 'en' : lang === 'ukr' ? 'uk' : lang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

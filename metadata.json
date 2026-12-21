@@ -1,0 +1,6 @@
+{
+  "name": "opcydu — IT Team",
+  "description": "opcydu — IT team building fast, crafted websites and interactive web apps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
