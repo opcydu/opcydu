@@ -4,7 +4,7 @@
  */
 
 export const WAVE_GRID_STEP = 16;
-export const WAVE_PULSE_MS = 140;
+export const WAVE_PULSE_MS = 210;
 
 export function hash2D(col: number, row: number, bucket: number): number {
   const s = Math.sin(col * 127.1 + row * 311.7 + bucket * 74.7) * 43758.5453123;
