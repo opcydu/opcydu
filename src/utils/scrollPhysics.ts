@@ -31,6 +31,11 @@ export function findClosestSectionIndex(
 }
 
 /**
+ * Global animation slow-down factor (1.5x slower across scroll flips and motion).
+ */
+export const ANIM_SPEED_SCALE = 1.5;
+
+/**
  * Clamps the next section index when stepping up (-1) or down (+1).
  */
 export function computeNextSectionIndex(
@@ -43,3 +48,31 @@ export function computeNextSectionIndex(
   if (next < 0 || next >= totalSections) return null;
   return next;
 }
+
+/**
+ * On compact/mobile viewports where a section can be taller than the screen,
+ * returns the next scrollY inside that section before flipping to the neighbor.
+ * Returns null if the viewport is already at (or within tolerance of) the edge.
+ */
+export function computeInnerSectionScrollTarget(
+  sectionRect: { top: number; bottom: number },
+  currentScrollY: number,
+  viewportHeight: number,
+  direction: -1 | 1,
+  tolerancePx = 40
+): number | null {
+  const maxStep = Math.max(viewportHeight * 0.82, 320);
+
+  if (direction === 1 && sectionRect.bottom > viewportHeight + tolerancePx) {
+    const remaining = sectionRect.bottom - viewportHeight;
+    return currentScrollY + Math.min(remaining, maxStep);
+  }
+
+  if (direction === -1 && sectionRect.top < -tolerancePx) {
+    const remaining = Math.abs(sectionRect.top);
+    return Math.max(0, currentScrollY - Math.min(remaining, maxStep));
+  }
+
+  return null;
+}
+
