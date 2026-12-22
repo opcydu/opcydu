@@ -58,7 +58,7 @@ const ProjectArtwork: React.FC<{
     );
   }
 
-  if (kind === 'draft-lab') {
+  if (kind === 'menu-na-tydzien') {
     const bgId = `dl-bg-${suffix}`;
     const gridId = `dl-grid-${suffix}`;
     return (
@@ -98,7 +98,7 @@ const ProjectArtwork: React.FC<{
           fill="#EDEFF5"
           letterSpacing="-0.5"
         >
-          DRAFT-LAB
+          menu-na-tydzien
         </text>
       </svg>
     );
