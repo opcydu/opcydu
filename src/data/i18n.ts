@@ -20,7 +20,7 @@ export function normalizeLang(value: string | null | undefined): Lang {
 }
 
 export interface ProjectTranslation {
-  id: 'brain-ilussion' | 'other' | 'draft-lab';
+  id: 'brain-ilussion' | 'other' | 'menu-na-tydzien';
   name: string;
   desc: string;
   url: string;
@@ -240,10 +240,10 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           url: 'https://github.com/opcydu',
         },
         {
-          id: 'draft-lab',
-          name: 'draft-lab',
+          id: 'menu-na-tydzien',
+          name: 'menu-na-tydzien',
           desc: 'Лаборатория черновиков, веб-прототипов и интерфейсных идей.',
-          url: 'https://github.com/opcydu/Draft-Lab',
+          url: 'https://github.com/opcydu/menu-na-tydzien',
         },
       ],
     },
@@ -399,10 +399,10 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           url: 'https://github.com/opcydu',
         },
         {
-          id: 'draft-lab',
-          name: 'draft-lab',
+          id: 'menu-na-tydzien',
+          name: 'menu-na-tydzien',
           desc: 'Laboratorium szkiców, prototypów webowych i pomysłów na interfejsy.',
-          url: 'https://github.com/opcydu/Draft-Lab',
+          url: 'https://github.com/opcydu/menu-na-tydzien',
         },
       ],
     },
@@ -558,10 +558,10 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           url: 'https://github.com/opcydu',
         },
         {
-          id: 'draft-lab',
-          name: 'draft-lab',
+          id: 'menu-na-tydzien',
+          name: 'menu-na-tydzien',
           desc: 'Лабораторія чернеток, вебпрототипів та інтерфейсних ідей.',
-          url: 'https://github.com/opcydu/Draft-Lab',
+          url: 'https://github.com/opcydu/menu-na-tydzien',
         },
       ],
     },
@@ -717,10 +717,10 @@ export const TRANSLATIONS: Record<Lang, LocaleDictionary> = {
           url: 'https://github.com/opcydu',
         },
         {
-          id: 'draft-lab',
-          name: 'draft-lab',
+          id: 'menu-na-tydzien',
+          name: 'menu-na-tydzien',
           desc: 'A lab for web drafts, prototypes, and interface experiments.',
-          url: 'https://github.com/opcydu/Draft-Lab',
+          url: 'https://github.com/opcydu/menu-na-tydzien',
         },
       ],
     },
